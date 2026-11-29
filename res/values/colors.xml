@@ -148,18 +148,16 @@
     <color name="attachment_preview_more_items_text_background">#88000000</color>
 
     <array name="letter_tile_colors">
-        <item>@android:color/system_accent1_400</item>
-        <item>@android:color/system_accent2_400</item>
-        <item>@android:color/system_accent3_400</item>
-        <item>@android:color/system_accent1_500</item>
-        <item>@android:color/system_accent2_500</item>
-        <item>@android:color/system_accent3_500</item>
-        <item>@android:color/system_accent1_600</item>
-        <item>@android:color/system_accent2_600</item>
-        <item>@android:color/system_accent3_600</item>
+        <item>@color/letter_tile_default_color</item>
     </array>
 
-    <color name="letter_tile_font_color">#ffffff</color>
+    <color name="spam_contact_background">#DC362E</color>
+
+    <color name="letter_tile_default_color">#37474F</color>
+
+    <color name="letter_tile_border_color">#24FFFFFF</color>
+
+    <color name="letter_tile_font_color">#FFFFFF</color>
 
     <color name="audio_picker_level_primary_color">@color/m3_primary_container</color>
     <color name="audio_record_control_button_stroke">@color/m3_outline_variant</color>

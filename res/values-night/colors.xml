@@ -50,4 +50,8 @@
     <color name="fastscroll_track_color">#26FFFFFF</color>
     <color name="fastscroll_thumb_color">#66FFFFFF</color>
     <color name="ripple_material_light">#26FFFFFF</color>
+
+    <color name="letter_tile_default_color">#3E4E5C</color>
+    <color name="letter_tile_border_color">#2EFFFFFF</color>
+    <color name="letter_tile_font_color">#F1F5F9</color>
 </resources>

@@ -42,6 +42,9 @@ import java.io.InputStream;
 import java.util.List;
 
 public class AvatarRequest extends UriImageRequest<AvatarRequestDescriptor> {
+    /** Subtle inner ring thickness as a fraction of the tile's smaller dimension. */
+    private static final float BORDER_WIDTH_RATIO = 0.025f;
+
     private static Bitmap sDefaultPersonBitmap;
     private static Bitmap sDefaultPersonBitmapLarge;
     private TypedArray mColors;
@@ -154,6 +157,8 @@ public class AvatarRequest extends UriImageRequest<AvatarRequestDescriptor> {
 
         canvas.drawBitmap(defaultPerson, matrix, paint);
 
+        drawInnerBorder(canvas, width, height);
+
         return bitmap;
     }
 
@@ -165,7 +170,10 @@ public class AvatarRequest extends UriImageRequest<AvatarRequestDescriptor> {
                 getBackgroundColor(AvatarUriUtil.getIdentifier(mDescriptor.uri)));
         final Resources resources = mContext.getResources();
         final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        paint.setTypeface(Typeface.create("variable-display-small-emphasized", Typeface.NORMAL));
+        paint.setSubpixelText(true);
+        paint.setFilterBitmap(true);
+        paint.setDither(true);
         paint.setColor(resources.getColor(R.color.letter_tile_font_color));
         final float letterToTileRatio = resources.getFraction(R.dimen.letter_to_tile_ratio, 1, 1);
         paint.setTextSize(letterToTileRatio * minOfWidthAndHeight);
@@ -179,7 +187,28 @@ public class AvatarRequest extends UriImageRequest<AvatarRequestDescriptor> {
         final float yOffset = halfHeight - textBound.centerY();
         canvas.drawText(firstCharString, xOffset, yOffset, paint);
 
+        drawInnerBorder(canvas, width, height);
+
         return bitmap;
+    }
+
+    private void drawInnerBorder(final Canvas canvas, final int width, final int height) {
+        final Resources resources = mContext.getResources();
+        final int borderColor = resources.getColor(R.color.letter_tile_border_color);
+        final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        borderPaint.setStyle(Paint.Style.STROKE);
+        borderPaint.setColor(borderColor);
+
+        final int minDimension = Math.min(width, height);
+        final float strokeWidth = Math.max(1f, minDimension * BORDER_WIDTH_RATIO);
+        borderPaint.setStrokeWidth(strokeWidth);
+        final float inset = strokeWidth / 2f;
+
+        if (mDescriptor.cropToCircle) {
+            canvas.drawCircle(width / 2f, height / 2f, (minDimension / 2f) - inset, borderPaint);
+        } else {
+            canvas.drawRect(inset, inset, width - inset, height - inset, borderPaint);
+        }
     }
 
     private int getBackgroundColor(final String identifier) {
@@ -187,9 +216,9 @@ public class AvatarRequest extends UriImageRequest<AvatarRequestDescriptor> {
                 mContext.getResources().getBoolean(R.bool.contact_colors)) {
             int idcolor = Math.abs(identifier.hashCode()) % mColors.length();
             return mColors.getColor(idcolor,
-                     mContext.getResources().getColor(R.color.primary_color));
+                     mContext.getResources().getColor(R.color.letter_tile_default_color));
         } else {
-            return mContext.getResources().getColor(R.color.primary_color);
+            return mContext.getResources().getColor(R.color.letter_tile_default_color);
         }
     }
 
