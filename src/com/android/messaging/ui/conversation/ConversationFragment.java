@@ -103,6 +103,7 @@ import com.android.messaging.util.OsUtil;
 import com.android.messaging.util.PhoneUtils;
 import com.android.messaging.util.SafeAsyncTask;
 import com.android.messaging.util.TextUtil;
+import com.android.messaging.util.Typefaces;
 import com.android.messaging.util.UiUtils;
 import com.android.messaging.util.UriUtil;
 import com.google.common.annotations.VisibleForTesting;
@@ -1575,6 +1576,9 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
 
             final TextView conversationNameView =
                     (TextView) customView.findViewById(R.id.conversation_title);
+            if (conversationNameView != null) {
+                conversationNameView.setTypeface(Typefaces.getVariableEmphasizedNormal());
+            }
             final String conversationName = getConversationName();
             if (!TextUtils.isEmpty(conversationName)) {
                 // RTL : To format conversation title if it happens to be phone numbers.

@@ -166,8 +166,8 @@ public class ConversationListItemView extends FrameLayout implements OnClickList
         mListItemReadColor = resources.getColor(R.color.conversation_list_item_read);
         mListItemUnreadColor = resources.getColor(R.color.conversation_list_item_unread);
 
-        mListItemReadTypeface = Typefaces.getRobotoNormal();
-        mListItemUnreadTypeface = Typefaces.getRobotoBold();
+        mListItemReadTypeface = Typefaces.getVariableEmphasizedNormal();
+        mListItemUnreadTypeface = Typefaces.getVariableEmphasizedBold();
 
         if (OsUtil.isAtLeastL()) {
             setTransitionGroup(true);

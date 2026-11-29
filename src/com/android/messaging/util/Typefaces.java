@@ -26,6 +26,8 @@ import android.graphics.Typeface;
 public class Typefaces {
     private static Typeface sRobotoBold;
     private static Typeface sRobotoNormal;
+    private static Typeface sVariableEmphasizedNormal;
+    private static Typeface sVariableEmphasizedBold;
 
     public static Typeface getRobotoBold() {
         Assert.isMainThread();
@@ -41,5 +43,21 @@ public class Typefaces {
             sRobotoNormal = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL);
         }
         return sRobotoNormal;
+    }
+
+    public static Typeface getVariableEmphasizedNormal() {
+        Assert.isMainThread();
+        if (sVariableEmphasizedNormal == null) {
+            sVariableEmphasizedNormal = Typeface.create("variable-display-small-emphasized", Typeface.NORMAL);
+        }
+        return sVariableEmphasizedNormal;
+    }
+
+    public static Typeface getVariableEmphasizedBold() {
+        Assert.isMainThread();
+        if (sVariableEmphasizedBold == null) {
+            sVariableEmphasizedBold = Typeface.create("variable-display-small-emphasized", Typeface.BOLD);
+        }
+        return sVariableEmphasizedBold;
     }
 }
